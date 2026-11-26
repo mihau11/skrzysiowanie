@@ -15,6 +15,7 @@ int menu(WINDOW *win){
 
 		int in = wgetch(win);
 		if (in == 'q') return 403;
+		if (in == '\n') return 200;
 		if (in == KEY_UP) rzad = ( rzad + 2) % 3;
 		if (in == KEY_DOWN) rzad = ( rzad + 1) % 3;
 		if (in == KEY_LEFT && trwanie_fazy[rzad]>0) trwanie_fazy[rzad]--;
