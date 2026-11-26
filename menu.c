@@ -15,7 +15,12 @@ int menu(WINDOW *win){
 
 		int in = wgetch(win);
 		if (in == 'q') return 403;
-		if (in == '\n') return 200;
+		if (in == '\n') {
+			fazy[0].trwanie=trwanie_fazy[0]*10;
+			fazy[2].trwanie=trwanie_fazy[1]*10;
+			fazy[1].trwanie=fazy[3].trwanie=trwanie_fazy[2]*10;
+			return 200;
+		}
 		if (in == KEY_UP) rzad = ( rzad + 2) % 3;
 		if (in == KEY_DOWN) rzad = ( rzad + 1) % 3;
 		if (in == KEY_LEFT && trwanie_fazy[rzad]>0) trwanie_fazy[rzad]--;
