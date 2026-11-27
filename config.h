@@ -6,6 +6,13 @@ struct faza {
 	int wz;
 	int trwanie;
 };
+struct _pasy {
+	int polnoc;
+	int poludnie;
+	int wschod;
+	int zachod;
+};
+extern struct _pasy pasy;
 extern struct faza fazy[4];
 extern const int WYS;
 extern const int SZE;

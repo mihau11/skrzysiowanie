@@ -12,3 +12,4 @@ struct faza fazy[4]={
 	{czerwony, zielony, 50},
 	{czerwony, czerwony, 20}	
 };
+struct _pasy pasy = {1,1,1,1};
