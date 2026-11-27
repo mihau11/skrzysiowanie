@@ -58,6 +58,8 @@ void skrzyzowanie(WINDOW *win){
 
 		int we = wgetch(win);
 		if(we == 'q') break;
+		if(we == 'z') wtimeout(win, -11);
+		if(we == 'r') wtimeout(win, 100);
 		
 		stoper--;
 		if(stoper<=0){
