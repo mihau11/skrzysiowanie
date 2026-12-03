@@ -1,19 +1,20 @@
 #pragma once
+#include <stdlib.h>
 #include <ncurses.h>
 #include <locale.h>
-struct faza {
+typedef struct {
 	int pp;
 	int wz;
 	int trwanie;
-};
-struct _pasy {
+} faza;
+typedef struct {
 	int polnoc;
 	int poludnie;
 	int wschod;
 	int zachod;
-};
-extern struct _pasy pasy;
-extern struct faza fazy[4];
+} _pasy;
+extern _pasy pasy;
+extern faza fazy[4];
 extern const int WYS;
 extern const int SZE;
 extern const int RZMT;

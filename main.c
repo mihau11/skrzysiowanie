@@ -1,5 +1,6 @@
 #include "rysuj.h"
 #include "menu.h"
+#include "auta.h"
 
 int main(void){
 	setlocale(LC_ALL, "");
@@ -10,7 +11,8 @@ int main(void){
 	init_pair(czerwony, COLOR_YELLOW, COLOR_RED);
 	wtimeout(win, 100);
 
+	
 	if (menu(win) != 403) skrzyzowanie(win);
 	
-	endwin();return 0;
+	free(auta.smchd);endwin();return 0;
 }
