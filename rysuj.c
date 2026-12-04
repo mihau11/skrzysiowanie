@@ -39,6 +39,13 @@ void kraweszniki(WINDOW *win){
 	}
 }
 
+static void rysuj_auto(WINDOW *win, int row, int col, samochod s) {
+	if (row < 1 || row + 2 >= WYS || col < 1 || col + 2 >= SZE) return;
+	mvwprintw(win, row,     col, "^^^");
+	mvwprintw(win, row + 1, col, "%03d", s.narodziny % 1000);
+	mvwprintw(win, row + 2, col, "%03x", s.id % 0x1000);
+}
+
 static void rysuj_kolejki(WINDOW *win) {
 	int i, p, n;
 
@@ -47,9 +54,9 @@ static void rysuj_kolejki(WINDOW *win) {
 		int col = RZMT * 4 + 2 + p * RZMT;
 		n = kolejka_rozmiar_pas(POLNOC, p);
 		for (i = 0; i < n; i++) {
-			int row = RZMT * 4 - i;
+			int row = RZMT * 4 - 2 - 3 * i;
 			if (row < 1) break;
-			mvwaddch(win, row, col, 'A');
+			rysuj_auto(win, row, col, kolejka_peek(POLNOC, p, i));
 		}
 	}
 
@@ -59,20 +66,20 @@ static void rysuj_kolejki(WINDOW *win) {
 		int col = RZMT * (4 + pasy.polnoc) + 7 + p * RZMT;
 		n = kolejka_rozmiar_pas(POLUDNIE, p);
 		for (i = 0; i < n; i++) {
-			int row = row_po + i;
-			if (row >= WYS - 1) break;
-			mvwaddch(win, row, col, 'A');
+			int row = row_po + 3 * i;
+			if (row + 2 >= WYS - 1) break;
+			rysuj_auto(win, row, col, kolejka_peek(POLUDNIE, p, i));
 		}
 	}
 
 	/* Zachod: pozioma droga na lewo, auta stoja od prawej ku lewej */
 	for (p = 0; p < pasy.zachod; p++) {
-		int row = RZMT * (4 + pasy.wschod) + 1 + p * RZMT;
+		int row = RZMT * (4 + pasy.wschod) + 7 + p * RZMT;
 		n = kolejka_rozmiar_pas(ZACHOD, p);
 		for (i = 0; i < n; i++) {
-			int col = RZMT * 4 - i;
+			int col = RZMT * 4 - 2 - 3 * i;
 			if (col < 1) break;
-			mvwaddch(win, row, col, 'A');
+			rysuj_auto(win, row, col, kolejka_peek(ZACHOD, p, i));
 		}
 	}
 
@@ -82,9 +89,9 @@ static void rysuj_kolejki(WINDOW *win) {
 		int row = RZMT * 4 + 2 + p * RZMT;
 		n = kolejka_rozmiar_pas(WSCHOD, p);
 		for (i = 0; i < n; i++) {
-			int col = col_ws + i;
-			if (col >= SZE - 1) break;
-			mvwaddch(win, row, col, 'A');
+			int col = col_ws + 3 * i;
+			if (col + 2 >= SZE - 1) break;
+			rysuj_auto(win, row, col, kolejka_peek(WSCHOD, p, i));
 		}
 	}
 }

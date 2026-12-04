@@ -16,3 +16,4 @@ int       kolejka_pusta(int kier, int pas);
 int       kolejka_rozmiar_pas(int kier, int pas);
 int       kolejka_rozmiar_kier(int kier);
 int       wszystkie_puste(void);
+samochod  kolejka_peek(int kier, int pas, int i);
