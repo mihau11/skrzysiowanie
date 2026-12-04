@@ -14,7 +14,7 @@ typedef struct {
 	int zachod;
 } _pasy;
 extern _pasy pasy;
-extern faza fazy[4];
+extern faza fazy[2];
 extern const int WYS;
 extern const int SZE;
 extern const int RZMT;

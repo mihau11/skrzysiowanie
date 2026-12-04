@@ -82,7 +82,7 @@ void skrzyzowanie(WINDOW *win){
 				
 		stoper--;
 		if(stoper<=0){
-			i = (i+1) % 4;
+			i = (i+1) % 2;
 			stoper = fazy[i].trwanie;
 		}
 		czas+=0.1;
