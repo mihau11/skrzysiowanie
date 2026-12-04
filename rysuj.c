@@ -41,9 +41,9 @@ void kraweszniki(WINDOW *win){
 
 static void rysuj_auto(WINDOW *win, int row, int col, int kier, samochod s) {
 	if (row < 1 || row + 2 >= WYS || col < 1 || col + 2 >= SZE) return;
-	char id_s[4], kr_s[4];
+	char id_s[4], kr_s[5];
 	snprintf(id_s, 4, "%03x", s.id % 0x1000);
-	snprintf(kr_s, 4, "%03d", s.narodziny % 1000);
+	snprintf(kr_s, 5, "%03d", s.narodziny % 1000);
 	switch (kier) {
 		case POLNOC: /* jedzie na południe, przód na dole */
 			mvwprintw(win, row,     col, "%s",  id_s);

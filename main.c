@@ -22,7 +22,7 @@ int main(void){
 
 		if (ret == 201) {
 			/* wczytaj zapisany stan (g) */
-			stan_symulacji stan = {{0, {0,0,0,0}, {0,0,0,0}, 0}, 0, 0, 0, 0, 0};
+			stan_symulacji stan = {0};
 			int err = wczytaj_stan(PLIK_STANU, &stan, &scen);
 			if (err != 0) {
 				wtimeout(win, -1);
