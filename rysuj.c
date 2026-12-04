@@ -47,7 +47,7 @@ static void rysuj_kolejki(WINDOW *win) {
 		int col = RZMT * 4 + 2 + p * RZMT;
 		n = kolejka_rozmiar_pas(POLNOC, p);
 		for (i = 0; i < n; i++) {
-			int row = RZMT * 4 - 1 - i;
+			int row = RZMT * 4 - i;
 			if (row < 1) break;
 			mvwaddch(win, row, col, 'A');
 		}
@@ -56,7 +56,7 @@ static void rysuj_kolejki(WINDOW *win) {
 	/* Poludnie: pionowa droga pod skrzyzowaniem, auta stoja od gory ku dolowi */
 	int row_po = RZMT * (5 + pasy.wschod + pasy.zachod) + 3;
 	for (p = 0; p < pasy.poludnie; p++) {
-		int col = RZMT * (4 + pasy.polnoc) + 2 + p * RZMT;
+		int col = RZMT * (4 + pasy.polnoc) + 7 + p * RZMT;
 		n = kolejka_rozmiar_pas(POLUDNIE, p);
 		for (i = 0; i < n; i++) {
 			int row = row_po + i;
@@ -67,10 +67,10 @@ static void rysuj_kolejki(WINDOW *win) {
 
 	/* Zachod: pozioma droga na lewo, auta stoja od prawej ku lewej */
 	for (p = 0; p < pasy.zachod; p++) {
-		int row = RZMT * (4 + pasy.wschod) + 2 + p * RZMT;
+		int row = RZMT * (4 + pasy.wschod) + 1 + p * RZMT;
 		n = kolejka_rozmiar_pas(ZACHOD, p);
 		for (i = 0; i < n; i++) {
-			int col = RZMT * 4 - 1 - i;
+			int col = RZMT * 4 - i;
 			if (col < 1) break;
 			mvwaddch(win, row, col, 'A');
 		}
