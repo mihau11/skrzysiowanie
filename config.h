@@ -3,7 +3,7 @@
 #include <ncurses.h>
 #include <locale.h>
 
-#define MAX_PASOW   10
+#define MAX_PASOW   4
 #define MAX_KOLEJKA 200
 #define POLNOC  0
 #define POLUDNIE 1
