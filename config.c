@@ -11,6 +11,7 @@ faza fazy[2]={
 	{czerwony, zielony, 5},
 };
 _pasy pasy = {1,1,1,1};
+ruch_losowy losowy = {0, {0, 0, 0, 0}};
 
 int pasy_kier(int kier) {
 	switch(kier) {

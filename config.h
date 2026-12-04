@@ -30,3 +30,9 @@ extern const int czerwony;
 extern const int zielony;
 extern const unsigned char kraw;
 int pasy_kier(int kier);
+
+typedef struct {
+    int ziarno;         /* 0 = czas systemowy */
+    int prob[KIER_ILE]; /* 0–100, prawdopodobienstwo pojawienia sie pojazdu w % na krok */
+} ruch_losowy;
+extern ruch_losowy losowy;
