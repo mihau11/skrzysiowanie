@@ -11,3 +11,13 @@ faza fazy[2]={
 	{czerwony, zielony, 50},
 };
 _pasy pasy = {1,1,1,1};
+
+int pasy_kier(int kier) {
+	switch(kier) {
+		case POLNOC:   return pasy.polnoc;
+		case POLUDNIE: return pasy.poludnie;
+		case WSCHOD:   return pasy.wschod;
+		case ZACHOD:   return pasy.zachod;
+		default:       return 1;
+	}
+}

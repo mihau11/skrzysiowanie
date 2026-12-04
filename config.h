@@ -2,6 +2,14 @@
 #include <stdlib.h>
 #include <ncurses.h>
 #include <locale.h>
+
+#define MAX_PASOW   10
+#define MAX_KOLEJKA 200
+#define POLNOC  0
+#define POLUDNIE 1
+#define WSCHOD  2
+#define ZACHOD  3
+#define KIER_ILE 4
 typedef struct {
 	int pp;
 	int wz;
@@ -21,3 +29,4 @@ extern const int RZMT;
 extern const int czerwony;
 extern const int zielony;
 extern const unsigned char kraw;
+int pasy_kier(int kier);

@@ -1,0 +1,20 @@
+# format: krok kierunek [pas]
+# kierunek: N (polnoc), S (poludnie), E (wschod), W (zachod)
+# pas: 0-based, opcjonalny (domyslnie 0)
+0  N
+0  S
+5  E
+10 W
+15 N
+15 E
+20 S
+20 W
+30 N
+30 N
+35 E
+40 S
+45 W
+50 N
+50 S
+50 E
+50 W
