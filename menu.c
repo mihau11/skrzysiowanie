@@ -51,8 +51,8 @@ int menu(WINDOW *win, char *sciezka) {
 		int in = wgetch(win);
 		if (in == 'q') return 403;
 		if (in == '\n') {
-			fazy[0].trwanie = trwanie_fazy[0] * 10;
-			fazy[1].trwanie = trwanie_fazy[1] * 10;
+			fazy[0].trwanie = trwanie_fazy[0];
+			fazy[1].trwanie = trwanie_fazy[1];
 			return 200;
 		}
 		if (in == KEY_UP)   rzad = (rzad + 2) % 3;

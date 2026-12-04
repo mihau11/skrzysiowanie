@@ -7,8 +7,8 @@ const int czerwony = 1;
 const int zielony = 2;
 const unsigned char kraw = 'L';
 faza fazy[2]={
-	{zielony, czerwony, 30},
-	{czerwony, zielony, 30},
+	{zielony, czerwony, 5},
+	{czerwony, zielony, 5},
 };
 _pasy pasy = {1,1,1,1};
 
