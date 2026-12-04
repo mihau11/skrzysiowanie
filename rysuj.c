@@ -39,11 +39,37 @@ void kraweszniki(WINDOW *win){
 	}
 }
 
-static void rysuj_auto(WINDOW *win, int row, int col, samochod s) {
+static void rysuj_auto(WINDOW *win, int row, int col, int kier, samochod s) {
 	if (row < 1 || row + 2 >= WYS || col < 1 || col + 2 >= SZE) return;
-	mvwprintw(win, row,     col, "^^^");
-	mvwprintw(win, row + 1, col, "%03d", s.narodziny % 1000);
-	mvwprintw(win, row + 2, col, "%03x", s.id % 0x1000);
+	char id_s[4], kr_s[4];
+	snprintf(id_s, 4, "%03x", s.id % 0x1000);
+	snprintf(kr_s, 4, "%03d", s.narodziny % 1000);
+	switch (kier) {
+		case POLNOC: /* jedzie na południe, przód na dole */
+			mvwprintw(win, row,     col, "%s",  id_s);
+			mvwprintw(win, row + 1, col, "%s",  kr_s);
+			mvwprintw(win, row + 2, col, "vvv");
+			break;
+		case POLUDNIE: /* jedzie na północ, przód na górze */
+			mvwprintw(win, row,     col, "^^^");
+			mvwprintw(win, row + 1, col, "%s",  kr_s);
+			mvwprintw(win, row + 2, col, "%s",  id_s);
+			break;
+		case ZACHOD: /* jedzie na wschód (prawo), przód po prawej */
+			for (int r = 0; r < 3; r++) {
+				mvwaddch(win, row + r, col,     (unsigned char)id_s[r]);
+				mvwaddch(win, row + r, col + 1, (unsigned char)kr_s[r]);
+				mvwaddch(win, row + r, col + 2, '>');
+			}
+			break;
+		case WSCHOD: /* jedzie na zachód (lewo), przód po lewej */
+			for (int r = 0; r < 3; r++) {
+				mvwaddch(win, row + r, col,     '<');
+				mvwaddch(win, row + r, col + 1, (unsigned char)kr_s[r]);
+				mvwaddch(win, row + r, col + 2, (unsigned char)id_s[r]);
+			}
+			break;
+	}
 }
 
 static void rysuj_kolejki(WINDOW *win) {
@@ -56,7 +82,7 @@ static void rysuj_kolejki(WINDOW *win) {
 		for (i = 0; i < n; i++) {
 			int row = RZMT * 4 - 2 - 3 * i;
 			if (row < 1) break;
-			rysuj_auto(win, row, col, kolejka_peek(POLNOC, p, i));
+			rysuj_auto(win, row, col, POLNOC, kolejka_peek(POLNOC, p, i));
 		}
 	}
 
@@ -68,7 +94,7 @@ static void rysuj_kolejki(WINDOW *win) {
 		for (i = 0; i < n; i++) {
 			int row = row_po + 3 * i;
 			if (row + 2 >= WYS - 1) break;
-			rysuj_auto(win, row, col, kolejka_peek(POLUDNIE, p, i));
+			rysuj_auto(win, row, col, POLUDNIE, kolejka_peek(POLUDNIE, p, i));
 		}
 	}
 
@@ -79,7 +105,7 @@ static void rysuj_kolejki(WINDOW *win) {
 		for (i = 0; i < n; i++) {
 			int col = RZMT * 4 - 2 - 3 * i;
 			if (col < 1) break;
-			rysuj_auto(win, row, col, kolejka_peek(ZACHOD, p, i));
+			rysuj_auto(win, row, col, ZACHOD, kolejka_peek(ZACHOD, p, i));
 		}
 	}
 
@@ -91,7 +117,7 @@ static void rysuj_kolejki(WINDOW *win) {
 		for (i = 0; i < n; i++) {
 			int col = col_ws + 3 * i;
 			if (col + 2 >= SZE - 1) break;
-			rysuj_auto(win, row, col, kolejka_peek(WSCHOD, p, i));
+			rysuj_auto(win, row, col, WSCHOD, kolejka_peek(WSCHOD, p, i));
 		}
 	}
 }
