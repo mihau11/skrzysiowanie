@@ -41,6 +41,7 @@ void symulacja(WINDOW *win, scenariusz *scen) {
 
 	int max_krok = (scen->ile > 0 ? scen->zdarzenia[scen->ile-1].krok : 0) + 500;
 
+	resetuj_kolejki();
 	wtimeout(win, 100);
 
 	while (krok <= max_krok || !wszystkie_puste()) {

@@ -30,6 +30,12 @@ int kolejka_rozmiar_kier(int kier) {
 	return sum;
 }
 
+void resetuj_kolejki(void) {
+	for (int k = 0; k < KIER_ILE; k++)
+		for (int p = 0; p < MAX_PASOW; p++)
+			q[k][p] = (kolejka){0};
+}
+
 samochod kolejka_peek(int kier, int pas, int i) {
 	return q[kier][pas].dane[(q[kier][pas].glowa + i) % MAX_KOLEJKA];
 }
